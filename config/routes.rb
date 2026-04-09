@@ -11,4 +11,6 @@ Rails.application.routes.draw do
 
   # Defines the root path route ("/")
   root "trips#index"
+
+  resources :trips, only: [ :create, :show, :edit, :update, :destroy ]
 end

@@ -1,5 +1,34 @@
 <h1>Treasure Map</h1>
 
 <% @trips.each do |trip| %>
-  <p><%= trip.name %></p>
+  <div>
+    <p><strong><%= trip.name %></strong> (<%= trip.start_date %> -&gt; <%= trip.end_date %>)</p>
+    <p><%= trip.description %></p>
+  </div>
+<% end %>
+
+<h2>Create Trip</h2>
+
+<%= form_with model: Trip.new do |form| %>
+  <div>
+    <%= form.label "Name" %>
+    <%= form.text_field :name %>
+  </div>
+
+  <div>
+    <%= form.label "Description" %>
+    <%= form.textarea :description %>
+  </div>
+
+  <div>
+    <%= form.label "Start Date" %>
+    <%= form.date_select :start_date %>
+  </div>
+
+  <div>
+    <%= form.label "End Date" %>
+    <%= form.date_select :end_date %>
+  </div>
+
+  <%= form.submit %>
 <% end %>
