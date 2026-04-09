@@ -12,4 +12,6 @@
 #
 class Trip < ApplicationRecord
   validates :end_date, comparison: { greater_than: :start_date }
+
+  has_many :legs
 end
