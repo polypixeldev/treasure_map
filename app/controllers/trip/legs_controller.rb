@@ -7,6 +7,10 @@ class Trip
       redirect_to trip_path(trip)
     end
 
+    def show
+      @leg = Trip::Leg.find(params[:id])
+    end
+
     private
 
     def leg_params

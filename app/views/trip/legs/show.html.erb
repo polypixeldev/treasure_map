@@ -1,0 +1,37 @@
+<h1><%= @leg.trip.name %> - <%= @leg.name %></h1>
+
+<p><%= @leg.start_date %> -&gt; <%= @leg.end_date %></p>
+<p>Lodging: <%= @leg.lodging_description %></p>
+<p>Travel: <%= @leg.travel_mode.humanize %>, <%= @leg.travel_description %></p>
+
+<h2>Activities</h2>
+<% @leg.activities.each do |activity| %>
+  <div>
+    <p><strong><%= activity.name %></strong> (<%= activity.start %> -&gt; <%= activity.end %>)</p>
+    <p><%= activity.description %></p>
+  </div>
+<% end %>
+
+<%= form_with model: @leg.activities.new, url: trip_leg_activities_path(@leg.trip, @leg) do |form| %>
+  <div>
+    <%= form.label "Name" %>
+    <%= form.text_field :name %>
+  </div>
+
+  <div>
+    <%= form.label "Description" %>
+    <%= form.textarea :description %>
+  </div>
+
+  <div>
+    <%= form.label "Start" %>
+    <%= form.datetime_select :start %>
+  </div>
+
+  <div>
+    <%= form.label "End" %>
+    <%= form.datetime_select :end %>
+  </div>
+
+  <%= form.submit %>
+<% end %>

@@ -20,6 +20,7 @@
 class Trip
   class Leg < ApplicationRecord
     belongs_to :trip
+    has_many :activities, foreign_key: :trip_leg_id
 
     enum :travel_mode, { flight: "flight", train: "train", car: "car" }
 

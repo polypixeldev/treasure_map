@@ -5,7 +5,7 @@
 <h2>Legs</h2>
 <% @trip.legs.each do |leg| %>
   <div>
-    <p><strong><%= leg.name %></strong> (<%= leg.start_date %> -&gt; <%= leg.end_date %>)</p>
+    <p><strong><%= link_to leg.name, trip_leg_path(leg.trip, leg) %></strong> (<%= leg.start_date %> -&gt; <%= leg.end_date %>)</p>
     <p>Lodging: <%= leg.lodging_description %></p>
     <p>Travel: <%= leg.travel_mode.humanize %>, <%= leg.travel_description %></p>
   </div>

@@ -13,6 +13,8 @@ Rails.application.routes.draw do
   root "trips#index"
 
   resources :trips, only: [ :create, :show, :edit, :update, :destroy ] do
-    resources :legs, module: :trip, only: [ :create ]
+    resources :legs, module: :trip, only: [ :create, :show ] do
+      resources :activities, only: [ :create ]
+    end
   end
 end

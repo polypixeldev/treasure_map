@@ -17,7 +17,7 @@
 #
 class Trip
   class Activity < ApplicationRecord
-    belongs_to :trip_leg
+    belongs_to :trip_leg, class_name: "Trip::Leg"
 
     validates :end, comparison: { greater_than: :start }
   end
