@@ -1,4 +1,4 @@
-<h1><%= @leg.trip.name %> - <%= @leg.name %></h1>
+<h1><%= link_to @leg.trip.name, trip_path(@leg.trip) %> - <%= @leg.name %></h1>
 
 <p><%= @leg.start_date %> -&gt; <%= @leg.end_date %></p>
 <p>Lodging: <%= @leg.lodging_description %></p>
